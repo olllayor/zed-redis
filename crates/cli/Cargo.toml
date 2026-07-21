@@ -1,0 +1,20 @@
+[package]
+name = "redis-zed"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "redis-zed"
+path = "src/main.rs"
+
+[dependencies]
+redis-zed-core = { path = "../core" }
+redis.workspace = true
+tokio = { workspace = true, features = ["rt-multi-thread", "macros", "io-std", "io-util", "process", "time", "sync"] }
+serde.workspace = true
+serde_json.workspace = true
+anyhow.workspace = true
+ratatui = "0.29"
+crossterm = { version = "0.28", features = ["event-stream"] }
+futures = "0.3"

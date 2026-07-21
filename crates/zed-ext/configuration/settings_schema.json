@@ -1,0 +1,11 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "config_path": {
+      "type": "string",
+      "description": "Path to a connections.toml. Defaults to .zed/connections.toml in the project root."
+    }
+  }
+}

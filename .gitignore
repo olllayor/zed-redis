@@ -1,0 +1,9 @@
+/target
+crates/*/target
+# Redis snapshot from local testing:
+dump.rdb
+*.rdb
+# Never commit real connection secrets:
+.zed/connections.toml
+# Machine-specific (absolute paths); the extension registers the MCP server:
+.zed/settings.json

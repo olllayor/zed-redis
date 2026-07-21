@@ -1,0 +1,9 @@
+id = "redis-zed"
+name = "Redis"
+version = "0.1.0"
+schema_version = 1
+authors = ["Bobur <bobur.erkakhodjaev@gmail.com>"]
+description = "Redis client for Zed: a Redis MCP server for the Agent Panel, plus a terminal UI (redis-zed tui) with a BullMQ dashboard."
+repository = "https://github.com/olllayor/zed-redis"
+
+[context_servers.redis-zed]

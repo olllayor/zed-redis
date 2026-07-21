@@ -1,0 +1,42 @@
+# Copy to .zed/connections.toml (gitignored) and edit.
+# Never commit real passwords — use ${ENV_VAR} placeholders, resolved at runtime.
+
+[[connection]]
+name = "local"
+url = "redis://localhost:6379"
+
+[[connection]]
+name = "bullmq"
+url = "redis://localhost:6379/1"
+
+# Prod secret pulled from the environment, not stored here:
+#   export REDIS_PROD_URL='redis://:realpassword@cache.example.com:6379/0'
+[[connection]]
+name = "cache-prod"
+url = "${REDIS_PROD_URL}"
+
+# Discrete form — use this when the password has special chars (/ + = @) that
+# would break a URL, and for managed/TLS Redis. The password stays in an env
+# var (password_env), never in this file.
+#   export REDIS_PASSWORD='RsXQGXsnaASg6vl+CPRcb3B...'
+[[connection]]
+name = "managed"
+host = "185.10.20.11"
+port = 6380
+db = 2
+password_env = "REDIS_PASSWORD"   # env var NAME, not the password itself
+tls = true                        # rediss:// — most managed providers require it
+# username = "default"            # optional (Redis 6+ ACL user)
+# password = "literal-here"       # alternative to password_env (gitignored file)
+
+# All-from-env form — when you only have REDIS_HOST/REDIS_PORT/REDIS_DB/
+# REDIS_PASSWORD as environment variables. `from_env` reads them all:
+#   {PREFIX}_HOST, {PREFIX}_PORT, {PREFIX}_DB, {PREFIX}_PASSWORD,
+#   {PREFIX}_USERNAME (opt), {PREFIX}_TLS (opt: true/1/yes)
+# Default PREFIX is REDIS; set env_prefix = "CACHE" for CACHE_HOST, etc.
+# Any literal field above still overrides its env counterpart.
+[[connection]]
+name = "from-env"
+from_env = true
+# env_prefix = "REDIS"   # optional, default REDIS
+# tls = true             # or set REDIS_TLS=true

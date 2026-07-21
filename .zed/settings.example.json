@@ -1,0 +1,13 @@
+{
+  // Manual MCP setup (before installing the published extension).
+  // Requires `redis-zed` on PATH — e.g. `cargo install --path crates/cli`.
+  // Reads .zed/connections.toml from the project root.
+  "context_servers": {
+    "redis-zed": {
+      "source": "custom",
+      "command": "redis-zed",
+      "args": ["mcp"],
+      "env": {}
+    }
+  }
+}
